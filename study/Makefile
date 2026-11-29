@@ -27,7 +27,27 @@ LESSONS := \
 	L14_control \
 	L15_functions \
 	L16_stack_frame \
-	L17_recursion
+	L17_recursion \
+	L18_pointers \
+	L19_array_ptr \
+	L20_ptr_advanced \
+	L21_matrix \
+	L22_struct_layout \
+	L23_union_bitfield \
+	L24_storage \
+	L25_heap \
+	L26_mem_debug \
+	L27_fileio \
+	L28_xmacro \
+	L29_mini_db \
+	T01_gcc \
+	T02_make \
+	T03_gdb_basic \
+	T04_gdb_advanced \
+	T05_core \
+	T06_sanitizer \
+	T07_binutils \
+	T08_runtime
 
 # 默认目标：构建全部
 .PHONY: all clean list $(LESSONS) help

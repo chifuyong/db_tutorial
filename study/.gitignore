@@ -12,3 +12,19 @@ a.out
 *.tmp
 *.bak
 *.swp
+
+# L27 生成的文件
+demo.txt
+*.bin
+
+# L29 / T05 / T08 生成物
+*.db
+*.gcno
+*.gcda
+*.gcov
+gmon.out
+*.core
+t08_demo.txt
+
+# T02 生成的无扩展名可执行文件
+T02_make/calc

@@ -1,0 +1,39 @@
+# gdb_cmds.txt —— T04 的 gdb 脚本
+# 用法： gdb -q -batch -x gdb_cmds.txt ./advanced.out
+
+set pagination off
+set confirm off
+set debuginfod enabled off
+
+# ---- 1) 在循环行停下，设置 watchpoint 监视 total ----
+break advanced.c:24
+run
+echo \n===== 到达循环，watch total =====\n
+watch total
+continue
+echo \n===== total 第一次变化后 =====\n
+print total
+
+# ---- 2) 清掉断点，改用条件断点 i == 3 ----
+delete
+break advanced.c:25 if i == 3
+continue
+echo \n===== 条件断点 i==3 =====\n
+print i
+print total
+x/5dw a
+
+# ---- 3) display：每次停下自动显示 i ----
+display i
+next
+next
+echo \n===== display 自动打印 i（上面两行）=====\n
+
+# ---- 4) 给 sum_to 下断点，并用 commands 自动打印参数 ----
+break sum_to
+commands
+silent
+printf "hit sum_to: n=%d\n", n
+continue
+end
+continue

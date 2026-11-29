@@ -78,7 +78,7 @@ make clean                   # 清理
 | L07 | 多文件工程 | `static/extern`、声明 vs 定义、符号可见性 |
 | L08 | 程序内存布局总览 | 五大区、栈向下/堆向上、`/proc/pid/maps` |
 
-**第 2 批 · 数据类型 / 表达式 / 函数与栈（本批已完成）**
+**第 2 批 · 数据类型 / 表达式 / 函数与栈**
 
 | 课 | 主题 | 你会亲手验证 |
 |---|---|---|
@@ -92,8 +92,46 @@ make clean                   # 清理
 | L16 | 栈帧与调用约定 | gdb 看返回地址/旧 rbp/局部变量、red zone |
 | L17 | 递归与栈溢出 | `ulimit -s`、ASan `stack-overflow`、尾递归优化 |
 
-**后续批次（待续）**：L18–L26 指针与数组 / 结构体对齐 / 堆与内存调试；
-L27–L29 IO / 预处理进阶 / 综合项目。
+**第 3 批 · 指针 / 结构体 / 堆 / 工程**
+
+| 课 | 主题 | 你会亲手验证 |
+|---|---|---|
+| L18 | 指针本质与运算 | `&`/`*`、指针按类型缩放、NULL/`void*` |
+| L19 | 指针与数组 | `a[i]==*(a+i)`、数组退化、`sizeof` 差异 |
+| L20 | 多级指针/函数指针/const | `int**`、函数指针分发表、`const` 四种写法 |
+| L21 | 二维数组 | 行优先连续、`int (*p)[3]` vs `int *q[3]` |
+| L22 | 结构体布局 | padding、`offsetof`、成员重排、packed |
+| L23 | union/enum/位域 | 共用存储、位域布局、原始位模式 |
+| L24 | 存储类别 | auto/static/extern/register、作用域/生命周期/链接 |
+| L25 | 动态内存 | malloc/realloc、chunk 头、ASan 抓 UAF/泄漏 |
+| L26 | 内存调试 | gdb 条件断点 + ASan/UBSan 工作流 |
+| L27 | 文件 IO | 文本/二进制、fseek/ftell、结构体直写的坑 |
+| L28 | 预处理进阶 | X-macro、可变参数宏、`_Static_assert` |
+| L29 | **mini-db 项目** | 多文件工程、行序列化、分页持久化、测试 |
+
+**T 系列 · 工具链与调试专题**
+
+| 课 | 主题 |
+|---|---|
+| T01 | gcc 常用选项（`-O/-g/-W/-D/-M/-fPIC/-shared`） |
+| T02 | Make 工程化（模式规则、自动依赖、`-j`） |
+| T03 | gdb 基础（断点/单步/finish/bt） |
+| T04 | gdb 进阶（watch/条件断点/commands/display） |
+| T05 | 崩溃现场（SIGSEGV、core、addr2line） |
+| T06 | Sanitizer 与 `-fanalyzer` 静态分析 |
+| T07 | binutils/ELF 实战（nm/objdump/readelf/ar） |
+| T08 | 运行时与性能（ldd/strace/LD_PRELOAD/gprof/gcov/perf） |
+
+> **全部 37 课已完成。** 学完这套课，你已经具备「懂底层、能调试、会工程化」的 C 能力，
+> 但「精通」还需要真实项目（并发、网络、大型代码库、性能与安全）的长期实战。
+
+## 5.1 从「熟练」到「精通」
+
+- 把 L29 的 mini-db 继续做：加索引（B-tree）、WAL/事务、并发控制。
+- 用 T 系列工具分析真实项目：`perf`、`strace`、Sanitizer、`-fanalyzer`。
+- 读优秀 C 代码：SQLite、Redis、Linux 内核、musl libc。
+- 补系统编程：进程/线程/信号/网络/文件系统。
+- 做安全练习：缓冲区溢出、UAF、整数溢出、格式化字符串。
 
 ## 6. 每节课的统一模板
 
