@@ -18,7 +18,16 @@ LESSONS := \
 	L05_link \
 	L06_dynamic \
 	L07_multifile \
-	L08_memory_layout
+	L08_memory_layout \
+	L09_integers \
+	L10_floats \
+	L11_chars \
+	L12_conversions \
+	L13_bitops \
+	L14_control \
+	L15_functions \
+	L16_stack_frame \
+	L17_recursion
 
 # 默认目标：构建全部
 .PHONY: all clean list $(LESSONS) help
