@@ -1,0 +1,14 @@
+[
+  {
+    "arguments": [
+      "/usr/bin/gcc",
+      "-c",
+      "-o",
+      "db",
+      "db.c"
+    ],
+    "directory": "/media/chify/resource/data_root/linux/db_tutorial",
+    "file": "/media/chify/resource/data_root/linux/db_tutorial/db.c",
+    "output": "/media/chify/resource/data_root/linux/db_tutorial/db"
+  }
+]
