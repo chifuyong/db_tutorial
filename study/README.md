@@ -1,0 +1,127 @@
+# C 语言底层学习教程
+
+> 目标：**从底层往上**学 C —— 先把「编译 / 链接 / 内存」打通，再学语言特性；
+> 每学一个概念，都回答同一个问题：**它在内存里长什么样、在哪里、活多久。**
+
+本目录是独立自包含的，不影响仓库里原有的 `db_tutorial` 站点。
+
+---
+
+## 1. 适合谁
+
+- 已经会一点编程（任意语言），想系统搞懂 **C + 编译链接 + 内存** 的人。
+- 想弄明白「`int` 到底几个字节、放在哪」「函数调用时栈怎么长」「`malloc` 的堆和栈是什么关系」的人。
+- 不满足于「能跑就行」，想用 `gcc / readelf / objdump / gdb` 亲手验证结论的人。
+
+## 2. 环境与工具
+
+本教程的所有实验在 **Ubuntu 24.04 x86-64 + GCC 13** 上实测，所需工具：
+
+| 工具 | 用途 | 安装（Ubuntu） |
+|---|---|---|
+| `gcc` | 编译 / 汇编 / 链接 | `sudo apt install build-essential` |
+| `make` | 构建 | 随 build-essential |
+| `gdb` | 调试、看栈帧、看内存 | `sudo apt install gdb` |
+| `readelf` `objdump` `nm` `size` `ldd` | 分析 ELF / 符号 / 反汇编 | `sudo apt install binutils` |
+
+> 内存错误检测用 GCC 自带的 **AddressSanitizer**（`-fsanitize=address`），不依赖 valgrind。
+> 所有输出均来自上述环境；**跨平台差异**（macOS / ARM64 / Windows）会在各课用 `🍎/🧩` 提示框单独说明，未实测的部分会明确标注。
+
+## 3. 目录结构
+
+```
+study/
+├── README.md              # 本文件：路线图与使用说明
+├── Makefile               # 顶层构建：make / make Lxx / make inspect-Lxx
+├── mermaid-check.md       # 图型自检（packet-beta / block-beta）
+├── L01_hello/             # 每课一个目录
+│   ├── README.md          #   课程正文（统一模板）
+│   ├── *.c                #   全注释示例代码
+│   ├── Makefile           #   本课构建
+│   └── answer/            #   练习参考答案
+├── L02_preprocess/
+├── L03_compile/
+├── L04_object/
+├── L05_link/
+├── L06_dynamic/
+├── L07_multifile/
+└── L08_memory_layout/
+```
+
+## 4. 怎么用
+
+```bash
+cd study
+
+make list                    # 看有哪些课
+make                         # 构建全部课程示例
+make L03_compile             # 只构建某一课
+make inspect-L04_object      # 打印该课的关键分析输出（反汇编/节区/重定位）
+make clean                   # 清理
+```
+
+每节课都**先看 `README.md`，再读 `*.c`（注释是全的），最后自己跑 `make` 和 `make inspect-…` 对照**。
+练习答案在各自目录的 `answer/` 下，**建议先自己写再看**。
+
+## 5. 学习路线
+
+**第 1 批（本批已完成）· 底层地基：编译链接 + 内存分区**
+
+| 课 | 主题 | 你会亲手验证 |
+|---|---|---|
+| L01 | 环境与第一个程序、gcc 四阶段总览 | 源码如何变成 ELF；字符串字面量在 `.rodata` |
+| L02 | 预处理 `.c → .i` | 宏展开、`#include` 展开、条件编译、头文件卫哨 |
+| L03 | 编译 `.i → .s` | C 语句 → 汇编指令；`-O0/-O2` 差异 |
+| L04 | 汇编 `.s → .o`、ELF 节区 | `.text/.rodata/.data/.bss` 如何成形 |
+| L05 | 链接 `.o → 可执行` | 符号解析、重定位、静态库 |
+| L06 | 动态链接 `.so` | `PLT/GOT`、`ldd`、依赖 |
+| L07 | 多文件工程 | `static/extern`、声明 vs 定义、符号可见性 |
+| L08 | 程序内存布局总览 | 五大区、栈向下/堆向上、`/proc/pid/maps` |
+
+**后续批次（待续）**：L09–L17 类型的内存真相 / 表达式与控制流 / 函数与调用栈；
+L18–L26 指针与数组 / 结构体对齐 / 堆与内存调试；L27–L29 IO / 预处理进阶 / 综合项目。
+
+## 6. 每节课的统一模板
+
+```
+学习目标 → 前置知识 → 概念讲解（Mermaid 图）→ 全注释代码
+→ 🧠 内存视角 → 编译/观察命令 → 真实运行输出
+→ 常见坑 → 练习（answer/ 有答案）→ 小结 → 🍎/🧩 跨平台差异
+```
+
+其中 **🧠 内存视角** 是硬性要求，固定回答：**存储区、`sizeof` 大小、对齐、生命周期、地址增长方向**。
+
+## 7. 图表约定
+
+- **所有示意图用 Mermaid**，不用 ASCII 手绘。
+- 字节 / 位布局用 **`packet-beta`**；地址空间 / 栈槽位用 **`block-beta`**；流程 / 指针关系用 `flowchart`；调用过程用 `sequenceDiagram`。
+- 这两个 `-beta` 关键字新旧版本都识别，兼容性最好。
+- `gcc/objdump/readelf/hexdump` 的**原始输出**用代码块原样展示（那是数据，不是示意图）。
+
+## 8. 在博客（Jekyll 站点）里启用 Mermaid
+
+本仓库是一个 Jekyll 站点。Jekyll / GitHub Pages **默认不渲染 Mermaid**，需要自己引入 `mermaid.js`。
+在 `_layouts/default.html` 的 `</body>` 前加入（二选一，任选其一下载脚本 + 初始化）：
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>
+  // 把 ```mermaid 代码块（渲染成 <pre><code class="language-mermaid">）
+  // 转成 <div class="mermaid">，交给 mermaid 渲染
+  document.querySelectorAll('pre > code.language-mermaid').forEach(function (code) {
+    var div = document.createElement('div');
+    div.className = 'mermaid';
+    div.textContent = code.textContent;
+    code.parentNode.replaceWith(div);
+  });
+  mermaid.initialize({ startOnLoad: true });
+</script>
+```
+
+> 说明：GitHub.com 直接预览 `.md` 时用的是它内置的（较旧）mermaid 版本，可能不认 `packet` 图；
+> 以**本站点自引 mermaid.js** 渲染为准。先打开 `mermaid-check.md` 确认你的环境能出图。
+
+## 9. 约定与说明
+
+- 编译统一 `-std=c11 -Wall -Wextra -Wpedantic -g -O0`；涉及地址的演示加 `-fno-pie -no-pie` 让地址稳定、便于观察。
+- 不对仓库原有文件做修改；本目录可单独拷贝出去使用。
